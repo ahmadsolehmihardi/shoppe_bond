@@ -1,0 +1,41 @@
+pertanyaan dan jawaban di project ini.
+
+1. perintah ke AI : saya mau mengunakan project ini sebagai bahan portfolio. saya mau melamar sebagai freelance remote job. kira - kira pertanyaan apa dari si pemberi kerja untuk saya mengenai project ini ?
+
+
+| Pertanyaan dari pemberi kerja | Jawaban yang bisa kamu berikan |
+
+
+| Project ini tentang apa? | Project ini adalah aplikasi e-commerce sederhana bernama **Shoppe Bond**. Aplikasi ini menampilkan daftar produk dari Fake Store API, halaman detail produk, dan fitur keranjang belanja. |
+| Apa tujuan kamu membuat project ini? | Saya membuat project ini sebagai bahan portfolio frontend untuk menunjukkan kemampuan saya membangun UI e-commerce, routing halaman, integrasi API, dan pengelolaan state menggunakan React Context. |
+| Tech stack apa yang digunakan? | Project ini menggunakan **React**, **Vite**, **React Router DOM**, **React Context API**, **Tailwind CSS**, dan **React Icons**. Untuk data produk, saya menggunakan **Fake Store API**. |
+| Kenapa menggunakan React? | Saya menggunakan React karena cocok untuk membangun UI berbasis komponen. Di project ini, bagian seperti navbar, product card, product detail, sidebar cart, dan context dipisahkan menjadi komponen agar lebih mudah dikelola. |
+| Kenapa menggunakan Vite? | Vite saya gunakan karena proses development-nya cepat, konfigurasi lebih sederhana, dan cocok untuk project React modern. |
+| Data produk berasal dari mana? | Data produk berasal dari **Fake Store API** melalui endpoint `https://fakestoreapi.com/products`. Data yang digunakan meliputi title, category, price, image, description, dan rating. |
+| Fitur utama apa saja yang sudah tersedia? | Fitur yang sudah ada adalah homepage dengan hero section, product grid, halaman detail produk, add to cart, tambah/kurangi jumlah item di cart, total item, total harga, cart badge di navbar, dan sidebar cart yang bisa dibuka/tutup. |
+| Bagaimana routing di project ini dibuat? | Routing dibuat menggunakan **React Router DOM**. Route `/` digunakan untuk homepage, sedangkan `/product/:id` digunakan untuk halaman detail produk berdasarkan ID produk. |
+| Bagaimana cara kerja halaman detail produk? | Saat user membuka `/product/:id`, project mengambil `id` dari URL menggunakan `useParams`, lalu mencari produk yang sesuai dari data product context. Jika produk belum tersedia, tampil loading. Jika ID tidak ditemukan, tampil pesan produk tidak ditemukan. |
+| Bagaimana kamu mengelola state produk? | State produk dikelola menggunakan **ProductContext**. Saat aplikasi berjalan, data produk diambil dari Fake Store API menggunakan `fetch`, lalu disimpan di state `product` dan dibagikan ke komponen lain melalui context. |
+| Bagaimana kamu mengelola cart? | Cart dikelola menggunakan **CardContext**. Di dalamnya ada state `cart`, function `addCard`, `decreaseCard`, serta perhitungan `totalItems` dan `totalPrice`. |
+| Bagaimana cara kerja add to cart? | Ketika user klik tombol tambah, function `addCard` mengecek apakah produk sudah ada di cart. Jika sudah ada, jumlah `amount` ditambah 1. Jika belum ada, produk dimasukkan ke cart dengan `amount: 1`. |
+| Bagaimana cara mengurangi item di cart? | Function `decreaseCard` akan mengurangi `amount` berdasarkan ID produk. Jika jumlah item menjadi 0, item tersebut otomatis dihapus dari cart menggunakan filter. |
+| Apakah cart tersimpan setelah refresh? | Saat ini belum. Cart masih disimpan di React state, jadi akan hilang setelah halaman di-refresh. Improvement berikutnya adalah menyimpan cart ke `localStorage`. |
+| Bagaimana sidebar cart bekerja? | Sidebar cart dikontrol menggunakan **SidebarContext**. State `isOpen` menentukan apakah sidebar muncul atau tersembunyi. User bisa membuka cart dari icon cart di navbar dan menutupnya dari tombol close di sidebar. |
+| Apakah total harga dihitung otomatis? | Ya. Total harga dihitung dari `cart.reduce`, yaitu `price * amount` untuk setiap item di cart. Hasilnya ditampilkan di bagian bawah sidebar. |
+| Apakah project ini responsive? | Project ini sudah mulai menggunakan utility responsive Tailwind seperti `md:flex-row` dan `grid-cols-1 md:grid-cols-2` di beberapa bagian. Namun untuk portfolio final, layout product grid masih perlu dirapikan agar lebih optimal di mobile. |
+| Apakah sudah ada loading state? | Ada loading state sederhana di halaman detail produk, yaitu teks `Loading product...` saat data produk belum tersedia. Namun loading dan error state untuk homepage/API masih bisa ditingkatkan. |
+| Apakah ada error handling API? | Saat ini belum ada error handling khusus jika fetch API gagal. Ini salah satu improvement yang perlu saya tambahkan, misalnya menampilkan pesan error dan fallback UI. |
+| Apakah sudah ada search dan filter produk? | Belum. Saat ini produk langsung ditampilkan dari API. Search dan filter kategori adalah fitur yang saya rencanakan untuk pengembangan berikutnya. |
+| Apakah sudah ada checkout? | Belum. Project ini fokus pada product listing, product detail, dan cart. Checkout sederhana bisa menjadi fitur lanjutan untuk membuat project lebih lengkap. |
+| Apakah sudah ada authentication? | Belum. Project ini belum memiliki login/register. Untuk versi berikutnya, authentication bisa ditambahkan jika scope project ingin dibuat lebih mendekati aplikasi e-commerce nyata. |
+| Apakah sudah production-ready? | Belum sepenuhnya. Project ini sudah bisa menunjukkan kemampuan frontend dasar, tetapi sebelum dijadikan portfolio final, saya perlu memastikan build dan lint bersih, responsive layout rapi, screenshot tersedia, dan project dideploy ke Vercel atau Netlify. |
+| Bagaimana cara menjalankan project ini? | Jalankan `npm install`, lalu `npm run dev` untuk development. Untuk production build, gunakan `npm run build`. Untuk preview hasil build, gunakan `npm run preview`. |
+| Apakah project ini sudah dideploy? | Saat ini demo online belum tersedia. Saya berencana deploy ke Vercel atau Netlify agar pemberi kerja bisa langsung mencoba project tanpa menjalankan secara lokal. |
+| Apa tantangan terbesar di project ini? | Tantangan utamanya adalah menghubungkan beberapa bagian aplikasi: data produk dari API, routing detail produk, dan cart state yang bisa digunakan dari berbagai komponen. Saya menyelesaikannya dengan React Context agar data bisa dibagikan tanpa prop drilling berlebihan. |
+| Apa bagian yang paling menunjukkan kemampuan frontend kamu? | Bagian yang paling menonjol adalah integrasi Fake Store API, reusable product card, dynamic route untuk detail produk, cart sidebar interaktif, dan perhitungan total item serta total harga secara real-time. |
+| Apa yang akan kamu improve selanjutnya? | Saya akan memperbaiki responsive layout, menambahkan loading/error state yang lebih baik, search/filter produk, localStorage untuk cart, checkout page, screenshot portfolio, dan deployment live demo. |
+| Kenapa project ini relevan untuk freelance remote job? | Project ini menunjukkan bahwa saya bisa membangun aplikasi React dari struktur komponen, mengambil data dari API, mengatur state global, membuat routing, dan membangun fitur UI yang umum dibutuhkan dalam project client seperti e-commerce atau katalog produk. |
+
+
+Jawaban singkat yang bisa kamu pakai saat ditanya secara umum:
+“Shoppe Bond adalah project e-commerce React yang saya buat untuk portfolio frontend. Project ini menggunakan React, Vite, Tailwind CSS, React Router, Context API, dan Fake Store API. Fitur yang sudah ada meliputi product listing, product detail, add to cart, cart sidebar, total item, dan total price. Project ini masih saya kembangkan, terutama untuk responsive layout, error handling, checkout, localStorage cart, dan deployment.”

@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+@utility hero-bg{
+    background-image : url("assets/bg_hero.svg");
+    background-size :127%;
+    background-repeat : no-repeat;
+    background-position : center;
+}
