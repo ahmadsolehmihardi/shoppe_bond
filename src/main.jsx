@@ -11,7 +11,7 @@ createRoot(document.getElementById('root')).render(
 <SidebarProvider>
 <CardProvider>
 <ProductProvider>
-<BrowserRouter>
+<BrowserRouter basename="/shoppe_bond">
 <App />
 </BrowserRouter>
 </ProductProvider>

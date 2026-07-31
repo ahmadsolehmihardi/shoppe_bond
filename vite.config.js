@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/shoppebond/',
+  base: '/shoppe_bond/',
   plugins: [react(),
     tailwindcss(),
   ],
